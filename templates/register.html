@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resident Registration | ESTAURA_APP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+
+    <header>
+        <div class="logo">
+            <h1>ESTAURA_APP</h1>
+            <p>Smart Estate. Better Living.</p>
+        </div>
+        <nav>
+            <a href="{{ url_for('main.home') }}">Home</a>
+            <a href="{{ url_for('main.login') }}">Resident Login</a>
+        </nav>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card">
+            <p class="auth-label">JOIN OUR COMMUNITY</p>
+            <h2>Create Your Account</h2>
+            <p class="auth-description">
+                Register as a resident to report and track estate maintenance complaints.
+            </p>
+
+            <form action="{{ url_for('main.register') }}" method="POST">
+
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname"
+                       placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="Enter your phone number" required>
+
+                <label for="address">Residential Address</label>
+                <input type="text" id="address" name="address"
+                       placeholder="Enter your estate address" required>
+
+                <label for="state_id">State</label>
+                <select id="state_id" name="state_id" required>
+                    <option value="">Select your state</option>
+                    <option value="1">Enugu</option>
+                    <option value="2">Lagos</option>
+                    <option value="3">Abuja (FCT)</option>
+                    <option value="4">Anambra</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" id="otherState" name="other_state"
+                       placeholder="Type your state" hidden>
+
+                <label for="lg_id">Local Government</label>
+                <select id="lg_id" name="lg_id" required>
+                    <option value="">Select your Local Government</option>
+                    <optgroup label="Enugu">
+                        <option value="1">Enugu North</option>
+                        <option value="2">Enugu South</option>
+                        <option value="3">Nsukka</option>
+                    </optgroup>
+                    <optgroup label="Lagos">
+                        <option value="4">Ikeja</option>
+                        <option value="5">Alimosho</option>
+                        <option value="6">Eti-Osa</option>
+                    </optgroup>
+                    <optgroup label="Abuja (FCT)">
+                        <option value="7">Abuja Municipal (AMAC)</option>
+                        <option value="8">Bwari</option>
+                        <option value="9">Gwagwalada</option>
+                    </optgroup>
+                    <optgroup label="Anambra">
+                        <option value="10">Awka North</option>
+                        <option value="11">Awka South</option>
+                        <option value="12">Onitsha North</option>
+                    </optgroup>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" id="otherLG" name="other_lg"
+                       placeholder="Type your Local Government" hidden>
+
+                <label for="property_id">Property</label>
+                <select id="property_id" name="property_id" required>
+                    <option value="">Select your property</option>
+                    <option value="1">Sunrise Estate - Block A, House 1</option>
+                    <option value="2">Peace Estate - Block A, House 2</option>
+                    <option value="3">Royal Gardens Estate - Block B, House 1</option>
+                    <option value="4">Greenfield Estate - Block B, House 2</option>
+                    <option value="5">Unity Estate - Block C, House 1</option>
+                    <option value="6">Block A - House 1</option>
+                    <option value="7">Block A - House 2</option>
+                    <option value="8">Block B - House 1</option>
+                    <option value="9">Block B - House 2</option>
+                    <option value="10">Block C - House 1</option>
+                    <option value="11">Block C - House 2</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" id="otherProperty" name="other_property"
+                       placeholder="Type your property" hidden>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Create a password" required>
+
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password"
+                       name="confirm_password"
+                       placeholder="Enter your password again" required>
+
+                <button type="submit">Create Account</button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{{ url_for('main.login') }}">Log in here</a>
+            </p>
+
+            <a class="back-link" href="{{ url_for('main.home') }}">
+                &larr; Back to Home
+            </a>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

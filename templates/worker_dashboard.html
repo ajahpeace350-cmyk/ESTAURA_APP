@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Dashboard | ESTAURA_APP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="worker-dashboard-page">
+
+    <header class="worker-dashboard-header">
+        <a href="{{ url_for('main.worker_dashboard') }}" class="worker-dashboard-logo">
+            ESTAURA<span>.</span>
+        </a>
+
+        <div class="worker-dashboard-user">
+            <span>{{ session.get('worker_name', 'Maintenance Worker') }}</span>
+            <a href="{{ url_for('main.worker_logout') }}">Log Out</a>
+        </div>
+    </header>
+
+    <main class="worker-dashboard-main">
+        <section class="worker-dashboard-welcome">
+            <p class="worker-dashboard-eyebrow">MAINTENANCE TEAM PORTAL</p>
+            <h1>Your Assigned Jobs</h1>
+            <p>Review your maintenance jobs and keep track of their progress.</p>
+        </section>
+
+        <section class="worker-dashboard-summary">
+            <div class="worker-summary-card">
+                <span>Assigned Jobs</span>
+                <strong>{{ complaints|length }}</strong>
+            </div>
+        </section>
+        {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="worker-flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+        <section class="worker-jobs-section">
+            <h2>My Maintenance Jobs</h2>
+
+            {% if complaints %}
+                <div class="worker-jobs-list">
+                    {% for complaint in complaints %}
+                        <article class="worker-job-card">
+                            <div class="worker-job-top">
+                                <span class="worker-job-number">
+                                    Job #{{ complaint.complaint_id }}
+                                </span>
+
+                                <span class="worker-job-status">
+                                    {{ complaint.status }}
+                                </span>
+                            </div>
+
+                            <h3>{{ complaint.title }}</h3>
+                            <p class="worker-job-description">
+                                {{ complaint.description }}
+                            </p>
+
+                            <div class="worker-job-details">
+                                <p>
+                                    <strong>Category:</strong>
+                                    {{ complaint.category.category_name if complaint.category else 'Not specified' }}
+                                </p>
+
+                                <p>
+                                    <strong>Submitted:</strong>
+                                    {{ complaint.date_submitted.strftime('%d %b %Y') if complaint.date_submitted else 'Not available' }}
+                                </p>
+                            </div>
+
+                            {% if complaint.image %}
+                                <p>
+                                    <a class="worker-job-image"
+                                       href="{{ url_for('static', filename='uploads/' ~ complaint.image) }}"
+                                       target="_blank">
+                                        View Complaint Picture
+                                    </a>
+                                </p>
+                            {% endif %}
+
+                            <form
+                                class="worker-status-form"
+                                action="{{ url_for('main.worker_update_complaint_status', complaint_id=complaint.complaint_id) }}"
+                                method="POST"
+                            >
+                                <label for="status-{{ complaint.complaint_id }}">
+                                    Update Job Status
+                                </label>
+
+                                <select
+                                    id="status-{{ complaint.complaint_id }}"
+                                    name="status"
+                                    required
+                                >
+                                    <option value="Open" {% if complaint.status == 'Open' %}selected{% endif %}>
+                                        Open
+                                    </option>
+                                    <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>
+                                        In Progress
+                                    </option>
+                                    <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>
+                                        Resolved
+                                    </option>
+                                </select>
+
+                                <button type="submit">Save Status</button>
+                            </form>
+
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="worker-empty-state">
+                    <h3>No jobs assigned yet</h3>
+                    <p>When the estate administrator assigns a maintenance job to you, it will appear here.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer class="worker-dashboard-footer">
+        <p>© 2026 ESTAURA_APP. All rights reserved.</p>
+        <p>Smart Estate. Better Living.</p>
+    </footer>
+
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Login | ESTAURA_APP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="worker-login-page">
+
+    <main class="worker-login-container">
+        <div class="worker-login-brand">
+            <span class="worker-brand-mark">E</span>
+            <h1>ESTAURA<span>.</span></h1>
+            <p>SMART ESTATE. BETTER LIVING.</p>
+        </div>
+
+        <section class="worker-login-card">
+            <p class="worker-login-eyebrow">MAINTENANCE TEAM</p>
+            <h2>Worker Login</h2>
+            <p class="worker-login-description">
+                Sign in to view and manage your assigned maintenance jobs.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="worker-login-message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('main.worker_login') }}" method="POST">
+                <label for="worker_email">Email Address</label>
+                <input
+                    type="email"
+                    id="worker_email"
+                    name="worker_email"
+                    placeholder="Enter your work email"
+                    required
+                >
+
+                <label for="worker_password">Password</label>
+                <input
+                    type="password"
+                    id="worker_password"
+                    name="worker_password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Sign In to Portal →</button>
+            </form>
+
+            <a class="worker-login-home" href="{{ url_for('main.home') }}">
+                ← Back to Home
+            </a>
+        </section>
+
+        <p class="worker-login-footer">ESTAURA_APP © 2026</p>
+    </main>
+
+</body>
+</html>

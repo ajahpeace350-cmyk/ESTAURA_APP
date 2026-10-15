@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resident Dashboard | ESTAURA_APP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="resident-dashboard">
+
+    <aside class="dashboard-sidebar">
+        <div class="dashboard-brand">
+            <h2>ESTAURA<span>.</span></h2>
+            <p>SMART ESTATE. BETTER LIVING.</p>
+        </div>
+
+        <div class="sidebar-section">MAIN MENU</div>
+
+        <nav class="dashboard-nav">
+            <a href="{{ url_for('main.dashboard') }}" class="active">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#complaints">
+                <span>▤</span> My Complaints
+            </a>
+            <a href="#report">
+                <span>＋</span> Report a Problem
+            </a>
+            <a href="#profile">
+                <span>♙</span> My Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <span>✦</span>
+                <h4>Need assistance?</h4>
+                <p>We're here to help keep your estate running smoothly.</p>
+            </div>
+            <a href="{{ url_for('main.login') }}" class="logout-link">
+                ↗ &nbsp; Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <p class="dashboard-date">RESIDENT PORTAL</p>
+                <h3>My Dashboard</h3>
+            </div>
+
+            <div class="dashboard-user">
+                <div class="user-avatar">
+                    {{ session.get('resident_name', 'R')[0]|upper }}
+                </div>
+                <div>
+                    <strong>{{ session.get('resident_name', 'Resident') }}</strong>
+                    <p>Estate Member</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-welcome">
+            <div>
+                <p class="welcome-label">YOUR ESTATE, YOUR COMMUNITY</p>
+                <h1>Welcome home<span>.</span></h1>
+                <p>Manage maintenance requests and keep track of your estate concerns, all in one place.</p>
+                <a href="{{ url_for('main.new_complaint') }}" class="dashboard-primary-btn">
+                    ＋ &nbsp; Report a Problem
+                </a>
+            </div>
+
+            <div class="welcome-decoration">
+                <span>EST.</span>
+                <strong>2026</strong>
+                <div class="decoration-line"></div>
+                <p>BETTER LIVING<br>STARTS HERE</p>
+            </div>
+        </section>
+
+        <section class="dashboard-overview">
+            <div class="section-heading">
+                <div>
+                    <p class="dashboard-date">AT A GLANCE</p>
+                    <h2>Complaint Overview</h2>
+                </div>
+                <span class="overview-period">Your activity</span>
+            </div>
+
+            <div class="dashboard-stat-grid">
+
+                <article class="dashboard-stat-card">
+                    <div class="stat-card-top">
+                        <span>Open Complaints</span>
+                        <span class="stat-icon open-icon">○</span>
+                    </div>
+                    <h3>{{ complaints|selectattr('complaint_status', 'equalto', 'Open')|list|length }}</h3>
+                    <p>Awaiting attention</p>
+                </article>
+
+                <article class="dashboard-stat-card">
+                    <div class="stat-card-top">
+                        <span>In Progress</span>
+                        <span class="stat-icon progress-icon">↻</span>
+                    </div>
+                    <h3>{{ complaints|selectattr('complaint_status', 'equalto', 'In Progress')|list|length }}</h3>
+                    <p>Currently being handled</p>
+                </article>
+
+                <article class="dashboard-stat-card">
+                    <div class="stat-card-top">
+                        <span>Resolved</span>
+                        <span class="stat-icon resolved-icon">✓</span>
+                    </div>
+                    <h3>{{ complaints|selectattr('complaint_status', 'equalto', 'Resolved')|list|length }}</h3>
+                    <p>Successfully completed</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="dashboard-lower" id="complaints">
+
+            <div class="recent-complaints">
+                <div class="section-heading">
+                    <div>
+                        <p class="dashboard-date">KEEP TRACK</p>
+                        <h2>Recent Complaints</h2>
+                    </div>
+                    <span class="coming-soon">LIVE DATA</span>
+                </div>
+
+                {% if complaints %}
+                    <div class="recent-complaints-list">
+                        {% for complaint in complaints[:5] %}
+                            <div class="recent-complaint-item">
+                                <div class="recent-complaint-info">
+                                    <h3>{{ complaint.complaint_title }}</h3>
+                                    <p>{{ complaint.complaint_description }}</p>
+                                    <small>
+                                        {{ complaint.date_submitted.strftime('%d %b %Y') if complaint.date_submitted else 'Date unavailable' }}
+                                    </small>
+                                </div>
+
+                                <span class="complaint-status">
+                                    {{ complaint.complaint_status or 'Open' }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-complaints">
+                        <div class="empty-icon">▤</div>
+                        <h3>Your complaints will appear here</h3>
+                        <p>Once you submit a maintenance request, you can track its progress here.</p>
+                        <a href="{{ url_for('main.new_complaint') }}">Submit your first report →</a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <aside class="dashboard-tip" id="report">
+                <div class="tip-icon">✦</div>
+                <p class="dashboard-date">HERE TO HELP</p>
+                <h2>Something needs fixing?</h2>
+                <p>Report water leaks, electricity faults, waste issues, or other maintenance concerns.</p>
+
+                <a href="{{ url_for('main.new_complaint') }}" class="report-problem-btn">
+                    Report a Problem <span>→</span>
+                </a>
+
+                <div class="tip-footer">A BETTER ESTATE STARTS WITH YOU.</div>
+            </aside>
+
+        </section>
+
+        <section class="complaints-board" id="myComplaints">
+
+            <div class="complaints-board-heading">
+                <div>
+                    <p class="dashboard-date">YOUR MAINTENANCE REQUESTS</p>
+                    <h2>My Complaints & Updates</h2>
+                </div>
+                <span>{{ complaints|length }} Total</span>
+            </div>
+
+            {% if complaints %}
+                {% for complaint in complaints %}
+                    <article class="complaint-item">
+
+                        <div>
+                            <h3>{{ complaint.complaint_title }}</h3>
+                            <p>{{ complaint.complaint_description }}</p>
+
+                            <small>
+                                Submitted:
+                                {{ complaint.date_submitted.strftime('%d %b %Y') if complaint.date_submitted else 'Date unavailable' }}
+                            </small>
+
+{% if complaint.complaint_image %}
+    <div class="complaint-image">
+        <p><strong>Attached Picture:</strong></p>
+        <img
+            src="{{ url_for('static', filename='uploads/' ~ complaint.complaint_image) }}"
+            alt="Picture attached to {{ complaint.complaint_title }}"
+            style="max-width: 300px; width: 100%; height: auto; border-radius: 10px; margin: 10px 0;"
+        >
+    </div>
+{% endif %}
+
+
+ <div class="complaint-history">
+<h4>Update History</h4>
+
+{% set updates = complaint_updates.get(complaint.complaint_id, []) %}
+
+{% if updates %}
+{% for update in updates %}
+<div class="complaint-history-entry">
+ <p>{{ update.message }}</p>
+  <small>
+    {{ update.created_at.strftime('%d %b %Y, %I:%M %p') if update.created_at else 'Date unavailable' }}
+</small>
+</div>
+{% endfor %}
+{% else %}
+<p>No updates have been recorded for this complaint yet.</p>
+{% endif %}
+</div>
+</div>
+
+<span class="complaint-status">
+    {{ complaint.complaint_status or 'Open' }}
+</span>
+
+ </article>
+{% endfor %}
+{% else %}
+<p class="no-complaints">
+     You haven't submitted any complaints yet.
+</p>
+ {% endif %}
+ </section>
+ <footer class="dashboard-footer">
+            <p>© 2026 ESTAURA_APP</p>
+            <p>Smart Estate. Better Living.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

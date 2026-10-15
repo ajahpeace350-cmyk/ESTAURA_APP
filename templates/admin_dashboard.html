@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESTAURA | Admin Control Centre</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-panel-page">
+    <aside class="admin-sidebar">
+        <div class="admin-sidebar-brand">
+            <div class="admin-sidebar-logo">E</div>
+            <div>
+                <h2>ESTAURA</h2>
+                <p>ESTATE MANAGEMENT</p>
+            </div>
+        </div>
+
+        <p class="admin-nav-label">WORKSPACE</p>
+        <nav class="admin-sidebar-nav">
+            <a href="#overview" class="admin-nav-link active"><span>▦</span> Overview</a>
+            <a href="#complaints" class="admin-nav-link"><span>▤</span> Complaints</a>
+            <a href="#residents" class="admin-nav-link"><span>♙</span> Residents</a>
+        </nav>
+        <div class="admin-sidebar-bottom">
+            <div class="admin-profile">
+                <div class="admin-profile-avatar">
+                    {{ session.get('administrator_name', 'A')[0]|upper }}
+                </div>
+                <div class="admin-profile-info">
+                    <strong>{{ session.get('administrator_name', 'Administrator') }}</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+            <a href="{{ url_for('main.admin_logout') }}" class="admin-logout-link">
+                <span>↪</span> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="admin-workspace">
+        <header class="admin-workspace-header" id="overview">
+            <div>
+                <p class="admin-page-eyebrow">ESTATE OPERATIONS</p>
+                <h1>Control Centre</h1>
+                <p class="admin-header-description">
+                    Monitor complaints and manage your estate community.
+                </p>
+            </div>
+            <div class="admin-header-tag">
+                <span class="admin-status-dot"></span>
+                Management Portal
+            </div>
+        </header>
+
+        <section class="admin-welcome-banner">
+            <div>
+                <p>ADMINISTRATOR WORKSPACE</p>
+                <h2>Good to have you here, {{ session.get('administrator_name', 'Administrator') }}.</h2>
+                <span>Keep your estate running smoothly by reviewing resident concerns.</span>
+            </div>
+            <div class="admin-banner-symbol">E</div>
+        </section>
+
+        <section class="admin-summary-grid">
+            <article class="admin-summary-card">
+                <div class="admin-summary-top">
+                    <span>Total Complaints</span>
+                    <span class="admin-summary-icon">▤</span>
+                </div>
+                <strong>{{ complaints|length }}</strong>
+                <p>All submitted reports</p>
+            </article>
+
+            <article class="admin-summary-card admin-summary-open">
+                <div class="admin-summary-top">
+                    <span>Open</span>
+                    <span class="admin-summary-icon">◷</span>
+                </div>
+                <strong>{{ complaints|selectattr('complaint_status', 'equalto', 'Open')|list|length }}</strong>
+                <p>Awaiting action</p>
+            </article>
+
+            <article class="admin-summary-card admin-summary-progress">
+                <div class="admin-summary-top">
+                    <span>In Progress</span>
+                    <span class="admin-summary-icon">↻</span>
+                </div>
+                <strong>{{ complaints|selectattr('complaint_status', 'equalto', 'In Progress')|list|length }}</strong>
+                <p>Being attended to</p>
+            </article>
+
+            <article class="admin-summary-card admin-summary-resolved">
+                <div class="admin-summary-top">
+                    <span>Resolved</span>
+                    <span class="admin-summary-icon">✓</span>
+                </div>
+                <strong>{{ complaints|selectattr('complaint_status', 'equalto', 'Resolved')|list|length }}</strong>
+                <p>Successfully completed</p>
+            </article>
+        </section>
+
+        <section class="admin-content-section" id="complaints">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="admin-page-eyebrow">RESIDENT SERVICE</p>
+                    <h2>Complaint Management</h2>
+                    <p>Review submitted issues, assign workers and update progress.</p>
+                </div>
+                <span class="admin-record-count">{{ complaints|length }} records</span>
+            </div>
+            {% if complaints %}
+            <div class="admin-complaints-list">
+            {% for complaint in complaints %}
+            <article class="admin-complaint-card">
+
+            <div class="admin-complaint-main">
+             <div class="admin-complaint-number">
+                    #{{ complaint.complaint_id }}
+                </div>
+            <div class="admin-complaint-details">
+                <h3>{{ complaint.complaint_title }}</h3>
+                <p>{{ complaint.complaint_description }}</p>
+
+                {% if complaint.complaint_image %}
+                <div class="admin-complaint-image">
+                <p><strong>Attached Picture</strong></p>
+        <img src="{{ url_for('static', filename='uploads/' ~ complaint.complaint_image) }}"
+            alt="Picture for {{ complaint.complaint_title }}"
+            style="max-width: 300px; width: 100%; height: auto; border-radius: 10px; margin: 10px 0;">
+        </div>
+        {% endif %}
+
+    <div class="admin-complaint-meta">
+        <span>
+            Submitted {{ complaint.date_submitted.strftime('%d %b %Y') if complaint.date_submitted else 'Date unavailable' }}
+        </span>
+        <span class="admin-meta-separator">•</span>
+        <span>Complaint ID: {{ complaint.complaint_id }}</span>
+    </div>
+</div>
+</div>
+
+<div class="admin-complaint-actions">
+<span class="admin-current-status{% if complaint.complaint_status == 'Resolved' %}status-resolved
+            {% elif complaint.complaint_status == 'In Progress' %}status-progress
+            {% else %}status-open{% endif %}">
+            {{ complaint.complaint_status or 'Open' }}
+</span>
+
+<form method="POST"action="{{ url_for('main.update_complaint_status', complaint_id=complaint.complaint_id) }}" class="admin-status-form">
+
+<label for="status-{{ complaint.complaint_id }}">Update status</label>
+
+<select name="complaint_status" id="status-{{ complaint.complaint_id }}" required>
+     <option value="Open" {% if complaint.complaint_status == 'Open' %}selected{% endif %}>Open</option>
+    <option value="In Progress" {% if complaint.complaint_status == 'In Progress' %}selected{% endif %}>In Progress</option>
+    <option value="Resolved" {% if complaint.complaint_status == 'Resolved' %}selected{% endif %}>Resolved</option>
+</select>
+
+<button type="submit">Save Update</button>
+</form>
+
+<form method="POST" action="{{ url_for('main.assign_complaint_worker', complaint_id=complaint.complaint_id) }}" class="admin-status-form">
+
+<label for="worker-{{ complaint.complaint_id }}">Assign maintenance worker</label>
+
+<select name="worker_id" id="worker-{{ complaint.complaint_id }}" required>
+<option value="">Select a worker</option>
+
+{% for worker in workers %}
+<option value="{{ worker.worker_id }}"
+    {% if complaint.worker_id == worker.worker_id %}selected{% endif %}>
+    {{ worker.worker_fullname }}
+</option>
+ {% endfor %}
+</select>
+
+<button type="submit">Assign Worker</button>
+</form>
+</div> 
+
+ </article>
+ {% endfor %}
+</div>
+{% else %}
+ <div class="admin-empty-state">
+<span>▤</span>
+<h3>No complaints yet</h3>
+<p>Resident complaints will appear here when they are submitted.</p>
+</div>
+ {% endif %}
+</section>
+
+<section class="admin-content-section" id="residents">
+<div class="admin-section-heading"><div>
+<p class="admin-page-eyebrow">COMMUNITY DIRECTORY</p>
+<h2>Registered Residents</h2>
+<p>View the residents registered on the platform.</p>
+</div>
+<span class="admin-record-count">{{ residents|length }} residents</span>
+</div>
+
+{% if residents %}
+<div class="admin-residents-table-wrap">
+<table class="admin-residents-table">
+<thead>
+<tr>
+<th>Resident</th>
+<th>Email Address</th>
+<th>Phone Number</th>
+</tr>
+</thead>
+<tbody>
+{% for resident in residents %}
+<tr>
+<td>
+    <div class="admin-resident-name">
+    <span class="admin-resident-avatar">
+        {{ resident.resident_fullname[0]|upper if resident.resident_fullname else 'R' }}
+    </span>
+    <strong>{{ resident.resident_fullname }}</strong>
+    </div>
+    </td>
+    <td>{{ resident.resident_email }}</td>
+    <td>{{ resident.resident_phone or 'Not provided' }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+ {% else %}
+<div class="admin-empty-state">
+     <h3>No registered residents</h3>
+     <p>Resident accounts will appear here after registration.</p>
+</div>
+{% endif %}
+</section>
+
+<footer class="admin-panel-footer">
+    <span>ESTAURA</span>
+    <span>Smart Estate. Better Living.</span>
+</footer>
+
+    </main>
+
+</body>
+</html>

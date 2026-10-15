@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Problem | ESTAURA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <section class="complaint-form-section">
+        <div class="complaint-form-card">
+            <p class="dashboard-date">ESTAURA RESIDENT PORTAL</p>
+            <h1>Report a Problem</h1>
+            <p>Tell us what needs fixing in your estate.</p>
+
+            
+<form action="{{ url_for('main.new_complaint') }}" method="POST" enctype="multipart/form-data">
+    <label for="complaint_title">Complaint Title</label>
+    <input type="text" id="complaint_title" name="complaint_title"
+           placeholder="e.g. Water leakage in my flat" required>
+
+    <label for="category_id">Maintenance Category</label>
+    <select id="category_id" name="category_id" required>
+        <option value="">Select a category</option>
+        {% for category in categories %}
+        <option value="{{ category.category_id }}">
+            {{ category.category_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label for="complaint_description">Describe the Problem</label>
+    <textarea id="complaint_description" name="complaint_description"
+              rows="5" placeholder="Explain the problem..." required></textarea>
+
+    <label for="complaint_image">Attach a Picture (Optional)</label>
+    <input type="file" id="complaint_image" name="complaint_image"
+           accept=".png,.jpg,.jpeg,.webp">
+
+    <button type="submit" class="report-problem-btn">
+        Submit Complaint →
+    </button>
+</form>
+
+            <a href="{{ url_for('main.dashboard') }}">← Back to Dashboard</a>
+        </div>
+    </section>
+</body>
+</html>

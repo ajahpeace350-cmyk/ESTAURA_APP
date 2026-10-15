@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESTAURA_APP | Smart Estate. Better Living.</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+
+    <header class="home-header">
+        <a href="#home" class="home-logo">
+            <h1>ESTAURA_APP<span>.</span></h1>
+            <p>SMART ESTATE. BETTER LIVING.</p>
+        </a>
+
+        <nav class="home-nav">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="{{ url_for('main.login') }}" class="login-nav-btn">
+                Resident Login ↗
+            </a>
+        </nav>
+    </header>
+
+    <main id="home" class="home-hero">
+        <div class="hero-content">
+            <p class="hero-eyebrow">
+                <span></span> WELCOME TO ESTAURA_APP
+            </p>
+
+            <h2>
+                Better Estate Living
+                <span>Starts Here.</span>
+            </h2>
+
+            <p class="hero-description">
+                A smarter way to report maintenance problems,
+                track complaints, and stay connected with your
+                estate community. Better living begins with
+                better management.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('main.register') }}" class="get-started-btn">
+                    Get Started <span>→</span>
+                </a>
+                <a href="#features" class="explore-btn">
+                    Explore Features ↓
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>✦</span>
+                Making estate living simpler, one solution at a time.
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-label">A BETTER WAY TO LIVE</div>
+
+            <div class="building-art">
+                <div class="building building-one">
+                    <div class="building-windows">
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="building building-two">
+                    <div class="building-windows">
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="building building-three">
+                    <div class="building-windows">
+                        <span></span><span></span>
+                        <span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="garden"></div>
+                <div class="pathway"></div>
+            </div>
+
+            <div class="visual-caption">
+                <div class="caption-icon">✦</div>
+                <div>
+                    <strong>Smart community.</strong>
+                    <p>Comfortable living, made easier.</p>
+                </div>
+            </div>
+
+            <div class="floating-mark">E.</div>
+        </div>
+    </main>
+
+    <section id="features" class="home-features">
+        <div class="home-section-heading">
+            <p class="section-eyebrow">DESIGNED FOR BETTER LIVING</p>
+            <h2>Everything Your Estate <span>Needs.</span></h2>
+            <p>
+                Simple tools that help residents and estate management
+                work together for a better community.
+            </p>
+        </div>
+
+        <div class="features-container">
+            <article class="home-feature-card">
+                <div class="feature-number">01</div>
+                <div class="feature-icon">＋</div>
+                <h3>Report Complaints</h3>
+                <p>
+                    Report water leaks, electricity faults, waste
+                    problems, and other maintenance concerns with ease.
+                </p>
+                <a href="{{ url_for('main.register') }}">Get started →</a>
+            </article>
+
+            <article class="home-feature-card featured-card">
+                <div class="feature-number">02</div>
+                <div class="feature-icon">↗</div>
+                <h3>Track Progress</h3>
+                <p>
+                    Keep track of your maintenance complaints and
+                    follow their progress toward resolution.
+                </p>
+                <a href="{{ url_for('main.login') }}">Access your account →</a>
+            </article>
+
+            <article class="home-feature-card">
+                <div class="feature-number">03</div>
+                <div class="feature-icon">✦</div>
+                <h3>Estate Updates</h3>
+                <p>
+                    Stay informed about important notices and
+                    information concerning your estate.
+                </p>
+                <a href="#contact">Learn more →</a>
+            </article>
+        </div>
+    </section>
+
+    <section id="about" class="home-about">
+        <div class="about-decoration">E.</div>
+
+        <div class="about-content">
+            <p class="section-eyebrow">ABOUT ESTAURA</p>
+            <h2>A better estate begins with <span>better care.</span></h2>
+            <p>
+                ESTAURA_APP is designed to improve estate maintenance
+                and communication between residents and management.
+                Our goal is to make reporting problems, organizing
+                requests, and tracking their resolution simpler and
+                more transparent.
+            </p>
+            <a href="{{ url_for('main.register') }}" class="about-btn">
+                Join Your Community →
+            </a>
+        </div>
+
+        <div class="about-points">
+            <div>
+                <span>01</span>
+                <p>
+                    <strong>Easy reporting</strong>
+                    Make maintenance concerns easier to communicate.
+                </p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <p>
+                    <strong>Clearer tracking</strong>
+                    Keep residents informed about complaint progress.
+                </p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <p>
+                    <strong>Better coordination</strong>
+                    Support a more organized estate community.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="home-contact">
+        <p class="section-eyebrow">LET'S MAKE A DIFFERENCE</p>
+        <h2>Better living starts <span>with us.</span></h2>
+        <p>
+            Ready to make estate maintenance simpler?
+            Create your resident account and get started.
+        </p>
+        <a href="{{ url_for('main.register') }}" class="get-started-btn">
+            Create Your Account <span>→</span>
+        </a>
+    </section>
+
+    <footer class="home-footer">
+        <div>
+            <h2>ESTAURA<span>.</span></h2>
+            <p>SMART ESTATE. BETTER LIVING.</p>
+        </div>
+
+        <p class="footer-copy">
+            © 2026 ESTAURA_APP. Smart Estate. Better Living.
+        </p>
+
+        <a href="#home">Back to top ↑</a>
+    </footer>
+
+</body>
+</html>

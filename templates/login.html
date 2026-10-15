@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESTAURA | Resident Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-login-page">
+
+    <main class="admin-login-card">
+        <div class="admin-login-brand">
+            <h1>ESTAURA_APP</h1>
+            <span>Smart Estate. Better Living.</span>
+        </div>
+
+        <h2>Resident Login</h2>
+        <p class="admin-login-description">
+            Welcome back! Sign in to report and track your estate complaints.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="admin-login-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('main.login') }}">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your resident email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="admin-login-button">
+                Sign In to Resident Dashboard
+            </button>
+        </form>
+
+        <div class="admin-login-home">
+            <a href="{{ url_for('main.home') }}">← Back to Home</a>
+        </div>
+    </main>
+
+</body>
+</html>
+
