@@ -1,6 +1,7 @@
 from flask import Flask
 from flask_migrate import Migrate
 from dotenv import load_dotenv
+from flask_wtf.csrf import CSRFProtect
 
 
 load_dotenv()
@@ -16,6 +17,7 @@ app = Flask(
 )
 
 app.config.from_object(GeneralDevelopment)
+csrf = CSRFProtect(app)
 
 db.init_app(app)
 migrate = Migrate(app, db)

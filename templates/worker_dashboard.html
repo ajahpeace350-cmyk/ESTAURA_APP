@@ -53,13 +53,13 @@
                                 </span>
 
                                 <span class="worker-job-status">
-                                    {{ complaint.status }}
+                                    {{ complaint.complaint_status }}
                                 </span>
                             </div>
 
-                            <h3>{{ complaint.title }}</h3>
+                            <h3>{{ complaint.complaint_title }}</h3>
                             <p class="worker-job-description">
-                                {{ complaint.description }}
+                                {{ complaint.complaint_description }}
                             </p>
 
                             <div class="worker-job-details">
@@ -74,21 +74,18 @@
                                 </p>
                             </div>
 
-                            {% if complaint.image %}
+                            {% if complaint.complaint_image %}
                                 <p>
                                     <a class="worker-job-image"
-                                       href="{{ url_for('static', filename='uploads/' ~ complaint.image) }}"
+                                       href="{{ url_for('static', filename='uploads/' ~ complaint.complaint_image) }}"
                                        target="_blank">
                                         View Complaint Picture
                                     </a>
                                 </p>
                             {% endif %}
 
-                            <form
-                                class="worker-status-form"
-                                action="{{ url_for('main.worker_update_complaint_status', complaint_id=complaint.complaint_id) }}"
-                                method="POST"
-                            >
+                            <form class="worker-status-form" action="{{ url_for('main.worker_update_complaint_status', complaint_id=complaint.complaint_id) }}" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <label for="status-{{ complaint.complaint_id }}">
                                     Update Job Status
                                 </label>

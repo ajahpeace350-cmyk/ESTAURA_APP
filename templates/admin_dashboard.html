@@ -150,6 +150,7 @@
 </span>
 
 <form method="POST"action="{{ url_for('main.update_complaint_status', complaint_id=complaint.complaint_id) }}" class="admin-status-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
 <label for="status-{{ complaint.complaint_id }}">Update status</label>
 
@@ -163,6 +164,7 @@
 </form>
 
 <form method="POST" action="{{ url_for('main.assign_complaint_worker', complaint_id=complaint.complaint_id) }}" class="admin-status-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
 <label for="worker-{{ complaint.complaint_id }}">Assign maintenance worker</label>
 

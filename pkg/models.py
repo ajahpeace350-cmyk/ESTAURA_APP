@@ -85,6 +85,7 @@ class Complaint(db.Model):
     complaint_id = db.Column(db.Integer, primary_key=True)
     resident_id = db.Column(db.Integer, db.ForeignKey("resident.resident_id"), nullable=False)
     category_id = db.Column(db.Integer, db.ForeignKey("maintenance_categories.category_id"), nullable=False)
+    category = db.relationship("MaintenanceCategory", backref="complaints")
     worker_id = db.Column(db.Integer, db.ForeignKey("maintenance_workers.worker_id"))
     administrator_id = db.Column(db.Integer, db.ForeignKey("administrator.administrator_id"))
     complaint_title = db.Column(db.String(150), nullable=False)

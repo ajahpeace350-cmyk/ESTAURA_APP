@@ -32,6 +32,7 @@
             {% endwith %}
 
             <form method="POST" action="{{ url_for('main.admin_login') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <div class="admin-form-group">
                     <label for="administrator_email">Email Address</label>

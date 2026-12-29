@@ -15,6 +15,7 @@
 
             
 <form action="{{ url_for('main.new_complaint') }}" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label for="complaint_title">Complaint Title</label>
     <input type="text" id="complaint_title" name="complaint_title"
            placeholder="e.g. Water leakage in my flat" required>

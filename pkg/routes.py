@@ -167,6 +167,7 @@ def register():
         db.session.rollback()
         return "Something went wrong. Please try again."
 
+
 @main.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "GET":
@@ -176,7 +177,8 @@ def login():
     password = request.form.get("password", "")
 
     if not email or not password:
-        return "Please enter your email and password."
+        flash("Please enter your email and password.")
+        return redirect(url_for("main.login"))
 
     resident = Resident.query.filter_by(
         resident_email=email
@@ -190,8 +192,8 @@ def login():
 
         return redirect(url_for("main.dashboard"))
 
-    return "Invalid email or password."
-
+    flash("Invalid email or password.")
+    return redirect(url_for("main.login"))
 
 @main.route("/dashboard")
 def dashboard():
@@ -219,6 +221,7 @@ def dashboard():
 
 
 
+
 @main.route("/complaint/new", methods=["GET", "POST"])
 def new_complaint():
     if "resident_id" not in session:
@@ -232,17 +235,34 @@ def new_complaint():
         description = request.form.get("complaint_description", "").strip()
         image = request.files.get("complaint_image")
 
+        # Check required fields
         if not title or not category_id or not description:
-            return "Please complete all required fields."
+            flash("Please complete all required fields.")
+            return redirect(url_for("main.new_complaint"))
+
+        # Validate the category ID
+        try:
+            category_id = int(category_id)
+        except (TypeError, ValueError):
+            flash("Please select a valid maintenance category.")
+            return redirect(url_for("main.new_complaint"))
+
+        category = db.session.get(MaintenanceCategory, category_id)
+
+        if category is None:
+            flash("Please select a valid maintenance category.")
+            return redirect(url_for("main.new_complaint"))
 
         image_filename = None
 
+        # Handle an optional image upload
         if image and image.filename:
             allowed_extensions = {"png", "jpg", "jpeg", "webp"}
             extension = image.filename.rsplit(".", 1)[-1].lower()
 
             if "." not in image.filename or extension not in allowed_extensions:
-                return "Please upload a PNG, JPG, JPEG, or WEBP picture."
+                flash("Please upload a PNG, JPG, JPEG, or WEBP picture.")
+                return redirect(url_for("main.new_complaint"))
 
             upload_folder = os.path.join(
                 os.path.dirname(os.path.dirname(__file__)),
@@ -252,9 +272,14 @@ def new_complaint():
             os.makedirs(upload_folder, exist_ok=True)
 
             image_filename = secure_filename(image.filename)
+
+            if not image_filename:
+                flash("Please choose a valid image filename.")
+                return redirect(url_for("main.new_complaint"))
+
             image_path = os.path.join(upload_folder, image_filename)
 
-            # Avoid overwriting a picture with the same filename.
+            # Avoid overwriting an image with the same filename
             base, ext = os.path.splitext(image_filename)
             counter = 1
 
@@ -265,9 +290,10 @@ def new_complaint():
 
             image.save(image_path)
 
+        # Create the complaint
         complaint = Complaint(
             resident_id=session["resident_id"],
-            category_id=int(category_id),
+            category_id=category_id,
             complaint_title=title,
             complaint_description=description,
             complaint_status="Open",
@@ -282,7 +308,11 @@ def new_complaint():
 
     return render_template("complaint.html", categories=categories)
 
-
+@main.route("/logout")
+def logout():
+    session.clear()
+    flash("You have logged out successfully.")
+    return redirect(url_for("main.login"))
 
 
 @main.route("/admin/login", methods=["GET", "POST"])
@@ -330,8 +360,7 @@ def admin_dashboard():
     )
 @main.route("/admin/logout")
 def admin_logout():
-    session.pop("administrator_id", None)
-    session.pop("administrator_name", None)
+    session.clear()
 
     flash("You have logged out successfully.")
     return redirect(url_for("main.admin_login"))
@@ -443,8 +472,7 @@ def worker_dashboard():
     
 @main.route("/worker/logout")
 def worker_logout():
-    session.pop("worker_id", None)
-    session.pop("worker_name", None)
+    session.clear()
 
     flash("You have logged out successfully.")
     return redirect(url_for("main.worker_login"))
@@ -468,7 +496,7 @@ def worker_update_complaint_status(complaint_id):
         flash("Invalid complaint status.")
         return redirect(url_for("main.worker_dashboard"))
 
-    complaint.status = new_status
+    complaint.complaint_status = new_status
 
     update = ComplaintUpdate(
         complaint_id=complaint.complaint_id,
